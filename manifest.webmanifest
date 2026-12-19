@@ -1,0 +1,19 @@
+{
+  "name": "Fazk Uploader — No compression",
+  "short_name": "Fazk Uploader",
+  "description": "Patch your video for a clean, full-quality upload. No re-encode, no compression — everything stays on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <meta name="description" content="Fazk Uploader — patch your video for a clean, full-quality upload. No re-encode, no compression, everything stays on your device.">
+  <title>Fazk Uploader — No compression</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="Fazk Uploader home">
+        <img src="icon.png" alt="">
+        <span class="brand-name">Fazk_quality_</span>
+      </a>
+      <div class="topbar-right">
+        <span class="pill">no compression</span>
+        <button class="icon-btn" id="infoBtn" type="button" aria-label="How it works">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <p class="eyebrow"><span class="dot"></span> Fazk Quality</p>
+        <h1>Upload <span class="grad">full quality</span><span class="dot">.</span></h1>
+        <p class="lede">Patch your video before it hits the feed. No re-encode, no compression — every frame, every detail, exactly as you exported it.</p>
+        <div class="chips" aria-label="Highlights">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Up to 4K
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Up to 120 fps
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Stays on device
+          </span>
+        </div>
+      </section>
+
+      <section class="stage" aria-live="polite">
+        <!-- upload / idle card -->
+        <div class="glass card" id="uploadCard">
+          <label class="drop" id="drop" for="fileInput" tabindex="0">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+            </span>
+            <span class="drop-title">Drop your video</span>
+            <span class="drop-sub">or tap to browse</span>
+            <span class="drop-meta">MP4 · MOV · MKV</span>
+            <input type="file" id="fileInput" accept="video/mp4,.mp4,video/quicktime,.mov,video/x-matroska,.mkv" aria-label="Choose a video">
+          </label>
+
+          <div class="mode" aria-label="Selected mode">
+            <div class="mode-head">
+              <span class="mode-name">No compression</span>
+              <span class="radio on" aria-hidden="true"></span>
+            </div>
+            <span class="mode-spec">4K · up to 120 fps</span>
+            <span class="mode-desc">Keeps your exact resolution, frame rate and quality.</span>
+          </div>
+
+          <div class="file-card hidden" id="fileCard">
+            <span class="file-thumb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="m15.5 10 5-3v10l-5-3z"/></svg>
+            </span>
+            <div class="file-info">
+              <div class="file-name" id="fileName">video.mp4</div>
+              <div class="file-meta" id="fileMeta">—</div>
+            </div>
+            <button class="file-remove" id="fileRemove" type="button" aria-label="Remove video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+
+          <button class="primary hidden" id="startBtn" type="button">
+            Start
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Processed on this device. Nothing is uploaded.
+          </p>
+        </div>
+
+        <!-- progress card -->
+        <div class="glass card progress-card hidden" id="progressCard">
+          <div class="ring" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1" id="ringWrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#b9fffb"/>
+                  <stop offset="45%" stop-color="#52f5ea"/>
+                  <stop offset="100%" stop-color="#9b8cff"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+            </svg>
+            <span class="ring-label" id="progressPct">1<small>%</small></span>
+          </div>
+          <p class="progress-stage" id="progressStage">Reading your video…</p>
+          <p class="progress-sub" id="progressSub">Keep this screen open while the patch is applied.</p>
+          <button class="ghost" id="cancelBtn" type="button">Cancel</button>
+        </div>
+
+        <!-- result card -->
+        <div class="glass card result-card hidden" id="resultCard">
+          <div class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Done<span class="dot">.</span></h2>
+          <p class="result-file" id="resultFile">@fazk_xd_0000001.mp4</p>
+          <div class="result-grid">
+            <div><span>quality</span><strong id="resultQuality">—</strong></div>
+            <div><span>fps</span><strong id="resultFps">—</strong></div>
+            <div><span>size</span><strong id="resultSize">—</strong></div>
+          </div>
+          <button class="primary" id="downloadBtn" type="button">
+            Download
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 12 6 6 6-6"/><path d="M4 20h16"/></svg>
+          </button>
+          <button class="ghost" id="againBtn" type="button">Patch another</button>
+          <p class="privacy" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            Upload the downloaded file as usual. Keep your original too.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-mark">Fazk Quality · No compression</span>
+      <span>Your video never leaves this device. Patched copy only — the original is never modified.</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="sheet-backdrop hidden" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="glass sheet">
+      <h3 id="infoTitle">How it works</h3>
+      <p>Fazk Uploader rewrites the MP4 container — the index and metadata around your video. The video frames themselves are copied untouched.</p>
+      <ul>
+        <li><span><b>No re-encode.</b> Resolution, frame rate, bitrate and colour stay exactly as exported.</span></li>
+        <li><span><b>No compression.</b> A clean container and silent audio tail help the platform treat the file as a full-quality source.</span></li>
+        <li><span><b>No uploads.</b> Everything is processed locally in your browser or app. No server, no account, no ads.</span></li>
+      </ul>
+      <button class="primary" id="infoClose" type="button" style="margin-top:0">Got it</button>
+    </div>
+  </div>
+
+  <script src="patcher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
