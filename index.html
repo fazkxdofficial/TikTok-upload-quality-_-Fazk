@@ -11,7 +11,44 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="booting">
+  <!-- ===== Startup: loading 1-100% (3s) -> layers page (after 2s) -> close [X] (unlocks after 4s) ===== -->
+  <div class="boot" id="boot" aria-label="Loading">
+    <video class="boot-video" id="bootVideo" src="loading.mp4" playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
+    <div class="boot-shade" aria-hidden="true"></div>
+    <div class="boot-center" id="bootCenter">
+      <img class="boot-logo" src="icon.png" alt="">
+      <div class="boot-pct" id="bootPct" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1">1<small>%</small></div>
+      <div class="boot-bar"><span id="bootBar"></span></div>
+      <p class="boot-text">Loading Fazk Uploader&hellip;</p>
+    </div>
+
+    <div class="layers hidden" id="layers" role="dialog" aria-modal="true" aria-labelledby="layersTitle">
+      <div class="layers-card">
+        <button class="layers-x" id="layersX" type="button" disabled aria-label="Close (unlocks in 4 seconds)">
+          <span class="x-count" id="xCount">4</span>
+          <svg class="x-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <h2 id="layersTitle">Thanks for views website</h2>
+        <p class="layers-sub">Support me here</p>
+
+        <a class="layers-link" href="https://t.me/heloimal" target="_blank" rel="noopener">
+          <span class="ll-k">Telegram channel</span>
+          <span class="ll-v">t.me/heloimal</span>
+        </a>
+        <a class="layers-link" href="https://youtube.com/@fazkxd?si=UgsdN__mf1yr1Tws" target="_blank" rel="noopener">
+          <span class="ll-k">YouTube channel</span>
+          <span class="ll-v">youtube.com/@fazkxd</span>
+        </a>
+        <a class="layers-link" href="https://t.me/zanixd" target="_blank" rel="noopener">
+          <span class="ll-k">Admin here</span>
+          <span class="ll-v">t.me/zanixd</span>
+        </a>
+        <p class="layers-hint" id="layersHint">Close unlocks in 4s</p>
+      </div>
+    </div>
+  </div>
+
   <div class="aurora" aria-hidden="true">
     <span class="blob b1"></span>
     <span class="blob b2"></span>
@@ -164,6 +201,7 @@
     </div>
   </div>
 
+  <script src="boot.js"></script>
   <script src="patcher.js"></script>
   <script src="app.js"></script>
 </body>
