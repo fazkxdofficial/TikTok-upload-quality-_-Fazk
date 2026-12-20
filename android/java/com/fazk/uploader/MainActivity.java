@@ -488,4 +488,129 @@ public class MainActivity extends Activity {
                 return "ok";
             } catch (Throwable t) {
                 Log.e(TAG, "writeSaveChunk failed", t);
-                return "error
+                return "error";
+            }
+        }
+    }
+
+    private String finishSaveSession() {
+        synchronized (saveLock) {
+            SaveSession session = saveSession;
+            if (session == null) return "error";
+            saveSession = null;
+
+            boolean ok = true;
+            try {
+                session.out.flush();
+            } catch (Throwable t) {
+                ok = false;
+            }
+            try {
+                session.out.close();
+            } catch (Throwable t) {
+                ok = false;
+            }
+
+            if (session.mediaStore) {
+                if (ok) {
+                    try {
+                        ContentValues values = new ContentValues();
+                        values.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                        getContentResolver().update(session.uri, values, null, null);
+                    } catch (Throwable t) {
+                        Log.e(TAG, "finishSaveSession update failed", t);
+                        ok = false;
+                    }
+                }
+                if (!ok) {
+                    try {
+                        getContentResolver().delete(session.uri, null, null);
+                    } catch (Throwable ignored) {
+                    }
+                }
+                return ok ? "ok" : "error";
+            }
+
+            if (!ok && session.file != null) {
+                try {
+                    if (session.file.exists()) session.file.delete();
+                } catch (Throwable ignored) {
+                }
+                return "error";
+            }
+            if (session.file != null) {
+                try {
+                    MediaScannerConnection.scanFile(this,
+                            new String[]{session.file.getAbsolutePath()},
+                            new String[]{session.mime}, null);
+                } catch (Throwable ignored) {
+                }
+            }
+            return "ok";
+        }
+    }
+
+    private void abortSaveLocked() {
+        SaveSession session = saveSession;
+        saveSession = null;
+        if (session == null) return;
+        try {
+            if (session.out != null) session.out.close();
+        } catch (Throwable ignored) {
+        }
+        if (session.mediaStore && session.uri != null) {
+            try {
+                getContentResolver().delete(session.uri, null, null);
+            } catch (Throwable ignored) {
+            }
+        } else if (session.file != null) {
+            try {
+                if (session.file.exists()) session.file.delete();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /* ---------- JS bridge ---------- */
+
+    private class Bridge {
+        @JavascriptInterface
+        public String saveStart(String name, String mime) {
+            return startSaveSession(name, mime);
+        }
+
+        @JavascriptInterface
+        public String saveChunk(String base64) {
+            return writeSaveChunk(base64);
+        }
+
+        @JavascriptInterface
+        public String saveFinish() {
+            return finishSaveSession();
+        }
+
+        @JavascriptInterface
+        public String saveAbort() {
+            synchronized (saveLock) {
+                abortSaveLocked();
+            }
+            return "ok";
+        }
+
+        @JavascriptInterface
+        public void toast(String message) {
+            if (message == null) return;
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String platform() {
+            return "android";
+        }
+    }
+}
